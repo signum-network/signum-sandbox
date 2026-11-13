@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import { isRefetchTrigger, parseEvent } from '@/lib/socketEvents'
+import { acceptsEvents, isRefetchTrigger, parseEvent, type SocketTrust } from '@/lib/socketEvents'
+import { isMockNetwork } from '@/lib/network'
+import { networkInfoQuery } from './useNetworkInfo'
 import { coalesce } from '@/lib/coalesce'
 import { STALE_ON_BLOCK, STALE_ON_PENDING } from '@/lib/queryKeys'
 
@@ -34,8 +36,29 @@ export function useNodeSocket() {
       if (disposed) return
       const scheme = window.location.protocol === 'https:' ? 'wss' : 'ws'
       socket = new WebSocket(`${scheme}://${window.location.host}/events`)
-      socket.onopen = () => setConnected(true)
+      // Per socket, so a reconnect starts out untrusted again.
+      let trust: SocketTrust = 'checking'
+      socket.onopen = () => {
+        setConnected(true)
+        // Asked on every open, not only the first: the node on the port can be
+        // swapped while the page stays open, and networkInfo is otherwise never
+        // refetched. The answer lands in the shared cache, so on a foreign node
+        // NetworkGate unmounts the app and this socket closes with it.
+        queryClient
+          .fetchQuery({ ...networkInfoQuery, staleTime: 0 })
+          .then((info) => {
+            trust = isMockNetwork(info.networkName) ? 'trusted' : 'refused'
+          })
+          .catch(() => {
+            // No answer is not a foreign answer. Kept open, the socket would
+            // stay deaf while `connected` turns polling off, and the page
+            // would go stale in silence. Closing it reconnects and asks again.
+            trust = 'refused'
+            socket?.close()
+          })
+      }
       socket.onmessage = (event) => {
+        if (!acceptsEvents(trust)) return
         const name = parseEvent(String(event.data))
         if (!isRefetchTrigger(name)) return
         for (const key of STALE_ON_PENDING) refresh(key)

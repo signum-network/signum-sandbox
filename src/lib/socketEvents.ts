@@ -17,3 +17,18 @@ export function parseEvent(raw: string): string | null {
 export function isRefetchTrigger(event: string | null): boolean {
   return event !== null && REFETCH_ON.has(event)
 }
+
+/**
+ * How far a socket trusts the node it just connected to: still asking which
+ * network it is, confirmed as the mock chain, or found to be something else.
+ */
+export type SocketTrust = 'checking' | 'trusted' | 'refused'
+
+/**
+ * Events start arriving the moment the socket opens, before anyone has asked
+ * which node is on the other end. Acting on them then would send refetches to
+ * whatever node took over the port, so only a confirmed mock chain counts.
+ */
+export function acceptsEvents(trust: SocketTrust): boolean {
+  return trust === 'trusted'
+}
