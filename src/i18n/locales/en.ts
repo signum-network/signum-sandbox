@@ -29,6 +29,13 @@ export default {
     title: 'No node at {{host}}',
     description: 'Start it with ./scripts/start.sh',
   },
+  foreignNode: {
+    title: 'This is not the sandbox node',
+    description:
+      'The node at {{host}} reports the network {{network}}. The sandbox works only with its own local mock chain, so it does not talk to this node at all.',
+    hint: 'Stop the node on this port, start the sandbox with ./scripts/start.sh, then check again.',
+    retry: 'Check again',
+  },
   glossary: {
     block: {
       term: 'Block',

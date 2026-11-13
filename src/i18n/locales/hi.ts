@@ -12,6 +12,7 @@ export default {
   },
   stale: { message: 'Signum Sandbox {{installed}} इंस्टॉल है — यह पेज अभी भी {{running}} है।', reload: 'फिर से लोड करें' },
   unreachable: { title: '{{host}} पर कोई नोड नहीं', description: 'इसे ./scripts/start.sh से शुरू करें' },
+  foreignNode: { title: 'यह सैंडबॉक्स नोड नहीं है', description: '{{host}} पर नोड नेटवर्क {{network}} बताता है। सैंडबॉक्स केवल अपनी स्थानीय मॉक चेन के साथ काम करता है, इसलिए यह इस नोड से बिल्कुल बात नहीं करता।', hint: 'इस पोर्ट पर नोड बंद करें, ./scripts/start.sh से सैंडबॉक्स शुरू करें, फिर दोबारा जाँचें।', retry: 'दोबारा जाँचें' },
   glossary: {
     block: {
       term: 'ब्लॉक',

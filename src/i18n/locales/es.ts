@@ -12,6 +12,7 @@ export default {
   },
   stale: { message: 'Signum Sandbox {{installed}} está instalado — esta página sigue siendo la {{running}}.', reload: 'Recargar' },
   unreachable: { title: 'No hay nodo en {{host}}', description: 'Inícialo con ./scripts/start.sh' },
+  foreignNode: { title: 'Este no es el nodo del sandbox', description: 'El nodo en {{host}} informa la red {{network}}. El sandbox solo funciona con su propia cadena mock local, así que no se comunica con este nodo en absoluto.', hint: 'Detén el nodo en este puerto, inicia el sandbox con ./scripts/start.sh y vuelve a comprobar.', retry: 'Comprobar de nuevo' },
   glossary: {
     block: {
       term: 'Bloque',

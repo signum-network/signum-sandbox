@@ -12,6 +12,7 @@ export default {
   },
   stale: { message: 'Установлен Signum Sandbox {{installed}} — эта страница всё ещё {{running}}.', reload: 'Перезагрузить' },
   unreachable: { title: 'Нет узла на {{host}}', description: 'Запустите его через ./scripts/start.sh' },
+  foreignNode: { title: 'Это не узел песочницы', description: 'Узел на {{host}} сообщает сеть {{network}}. Песочница работает только со своей локальной mock-цепочкой, поэтому вообще не обращается к этому узлу.', hint: 'Остановите узел на этом порту, запустите песочницу через ./scripts/start.sh и проверьте ещё раз.', retry: 'Проверить ещё раз' },
   glossary: {
     block: {
       term: 'Блок',

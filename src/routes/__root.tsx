@@ -1,6 +1,7 @@
 import { createRootRoute, Outlet } from '@tanstack/react-router'
 import { ThemeShimmer } from '@/motion'
 import { StaleBanner } from '@/components/StaleBanner'
+import { NetworkGate } from '@/components/NetworkGate'
 
 export const Route = createRootRoute({
   component: () => (
@@ -19,8 +20,11 @@ export const Route = createRootRoute({
         }}
       />
       <div className="relative z-10">
+        {/* Outside the gate: it asks the sandbox for /version.json, not the node. */}
         <StaleBanner />
-        <Outlet />
+        <NetworkGate>
+          <Outlet />
+        </NetworkGate>
       </div>
       <ThemeShimmer />
     </div>
