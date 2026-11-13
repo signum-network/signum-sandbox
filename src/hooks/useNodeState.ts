@@ -1,4 +1,5 @@
 import { useQuery } from '@tanstack/react-query'
+import { useNetworkInfo } from './useNetworkInfo'
 import { ChainTime } from '@signumjs/util'
 import type { BlockchainStatus } from '@signumjs/core'
 import { ledger, nodeAddress } from '@/lib/ledger'
@@ -23,12 +24,7 @@ export function useNodeState(): { state: NodeState; nodeAddress: string; connect
     retry: false,
   })
 
-  const network = useQuery({
-    queryKey: ['networkInfo'],
-    queryFn: () => ledger.network.getNetworkInfo(),
-    staleTime: Infinity,
-    retry: false,
-  })
+  const network = useNetworkInfo()
 
   const lastBlockMs = status.data
     ? ChainTime.fromChainTimestamp(asStatus(status.data).lastBlockTimestamp).getDate().getTime()

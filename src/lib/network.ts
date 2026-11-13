@@ -14,3 +14,16 @@ export const MOCK_NETWORK_NAME = 'Signum-LOCAL-MOCK'
 export function isMockNetwork(networkName: string | undefined): boolean {
   return networkName === MOCK_NETWORK_NAME
 }
+
+/** Whether the app may run against the node: not yet known, the mock chain, or anything else. */
+export type NetworkGate = 'waiting' | 'mock' | 'foreign'
+
+/**
+ * `undefined` means the node has not answered yet, not that its network is
+ * unknown: the gate waits on it. An answer that names no network is foreign,
+ * like any other name, for the same reason isMockNetwork refuses it.
+ */
+export function networkGate(answer: { networkName?: string } | undefined): NetworkGate {
+  if (answer === undefined) return 'waiting'
+  return isMockNetwork(answer.networkName) ? 'mock' : 'foreign'
+}

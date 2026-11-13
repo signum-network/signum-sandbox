@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
-import { useQuery } from '@tanstack/react-query'
+import { useNetworkInfo } from './useNetworkInfo'
 import { generateMnemonic } from '@signumjs/crypto'
-import { ledger } from '@/lib/ledger'
 import { isMockNetwork } from '@/lib/network'
 import {
   addAccount,
@@ -32,12 +31,7 @@ export interface AccountStore {
 }
 
 export function useAccounts(): AccountStore {
-  const network = useQuery({
-    queryKey: ['networkInfo'],
-    queryFn: () => ledger.network.getNetworkInfo(),
-    staleTime: Infinity,
-    retry: false,
-  })
+  const network = useNetworkInfo()
 
   const available = isMockNetwork(network.data?.networkName)
   const prefix = network.data?.addressPrefix ?? 'TS'
