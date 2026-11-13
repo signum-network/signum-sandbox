@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
 import { acceptsEvents, isRefetchTrigger, parseEvent, type SocketTrust } from '@/lib/socketEvents'
-import { isMockNetwork } from '@/lib/network'
-import { networkInfoQuery } from './useNetworkInfo'
+import { recheckNetwork } from '@/lib/networkCheck'
+import { fetchNetworkInfo } from './useNetworkInfo'
 import { coalesce } from '@/lib/coalesce'
 import { STALE_ON_BLOCK, STALE_ON_PENDING } from '@/lib/queryKeys'
 
@@ -38,24 +38,21 @@ export function useNodeSocket() {
       socket = new WebSocket(`${scheme}://${window.location.host}/events`)
       // Per socket, so a reconnect starts out untrusted again.
       let trust: SocketTrust = 'checking'
+      let opened = false
       socket.onopen = () => {
+        opened = true
         setConnected(true)
         // Asked on every open, not only the first: the node on the port can be
         // swapped while the page stays open, and networkInfo is otherwise never
         // refetched. The answer lands in the shared cache, so on a foreign node
         // NetworkGate unmounts the app and this socket closes with it.
-        queryClient
-          .fetchQuery({ ...networkInfoQuery, staleTime: 0 })
-          .then((info) => {
-            trust = isMockNetwork(info.networkName) ? 'trusted' : 'refused'
-          })
-          .catch(() => {
-            // No answer is not a foreign answer. Kept open, the socket would
-            // stay deaf while `connected` turns polling off, and the page
-            // would go stale in silence. Closing it reconnects and asks again.
-            trust = 'refused'
-            socket?.close()
-          })
+        void recheckNetwork(queryClient, fetchNetworkInfo).then((gate) => {
+          trust = gate === 'mock' ? 'trusted' : 'refused'
+          // No answer is not a foreign answer. Kept open, the socket would
+          // stay deaf while `connected` turns polling off, and the page would
+          // go stale in silence. Closing it reconnects and asks again.
+          if (gate === 'waiting') socket?.close()
+        })
       }
       socket.onmessage = (event) => {
         if (!acceptsEvents(trust)) return
@@ -70,6 +67,11 @@ export function useNodeSocket() {
       }
       socket.onclose = () => {
         setConnected(false)
+        // A socket that never opened means the pages are polling the node
+        // instead, and polling asks no questions. Without this, a foreign node
+        // with its event socket turned off would be polled for as long as the
+        // tab stays open; with it, the gate sees it on the next retry.
+        if (!opened && !disposed) void recheckNetwork(queryClient, fetchNetworkInfo)
         if (!disposed) retry.current = setTimeout(open, 3000)
       }
       socket.onerror = () => socket?.close()

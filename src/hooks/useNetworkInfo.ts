@@ -1,5 +1,6 @@
 import { queryOptions, useQuery } from '@tanstack/react-query'
 import { ledger } from '@/lib/ledger'
+import { NETWORK_INFO_KEY } from '@/lib/network'
 
 /**
  * The node's constants, network name included — one definition, because the
@@ -10,9 +11,11 @@ import { ledger } from '@/lib/ledger'
  * socket, which asks again on every connect: the node on the port may have
  * been swapped while the page stayed open (see useNodeSocket).
  */
+export const fetchNetworkInfo = () => ledger.network.getNetworkInfo()
+
 export const networkInfoQuery = queryOptions({
-  queryKey: ['networkInfo'],
-  queryFn: () => ledger.network.getNetworkInfo(),
+  queryKey: NETWORK_INFO_KEY,
+  queryFn: fetchNetworkInfo,
   staleTime: Infinity,
   retry: false,
 })

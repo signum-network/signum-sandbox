@@ -27,3 +27,6 @@ export function networkGate(answer: { networkName?: string } | undefined): Netwo
   if (answer === undefined) return 'waiting'
   return isMockNetwork(answer.networkName) ? 'mock' : 'foreign'
 }
+
+/** The query key the node's constants live under, shared by the gate, the header and the socket. */
+export const NETWORK_INFO_KEY = ['networkInfo'] as const
