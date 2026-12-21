@@ -12,6 +12,7 @@ export default {
   },
   stale: { message: '已安装 Signum Sandbox {{installed}} —— 此页面仍是 {{running}}。', reload: '重新加载' },
   unreachable: { title: '{{host}} 上没有节点', description: '用 ./scripts/start.sh 启动它' },
+  foreignNode: { title: '这不是沙盒节点', description: '{{host}} 上的节点报告的网络是 {{network}}。沙盒只与它自己的本地模拟链配合使用，因此完全不会与此节点通信。', hint: '停止此端口上的节点，用 ./scripts/start.sh 启动沙盒，然后重新检查。', retry: '重新检查' },
   glossary: {
     block: {
       term: '区块',

@@ -12,6 +12,7 @@ export default {
   },
   stale: { message: 'Встановлено Signum Sandbox {{installed}} — ця сторінка досі {{running}}.', reload: 'Перезавантажити' },
   unreachable: { title: 'Немає вузла на {{host}}', description: 'Запустіть його через ./scripts/start.sh' },
+  foreignNode: { title: 'Це не вузол пісочниці', description: 'Вузол на {{host}} повідомляє мережу {{network}}. Пісочниця працює лише зі своїм локальним mock-ланцюгом, тож узагалі не звертається до цього вузла.', hint: 'Зупиніть вузол на цьому порту, запустіть пісочницю через ./scripts/start.sh і перевірте ще раз.', retry: 'Перевірити ще раз' },
   glossary: {
     block: {
       term: 'Блок',

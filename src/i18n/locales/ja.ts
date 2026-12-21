@@ -12,6 +12,7 @@ export default {
   },
   stale: { message: 'Signum Sandbox {{installed}} がインストールされています — このページはまだ {{running}} です。', reload: '再読み込み' },
   unreachable: { title: '{{host}} にノードがありません', description: './scripts/start.sh で起動してください' },
+  foreignNode: { title: 'これはサンドボックスのノードではありません', description: '{{host}} のノードはネットワーク {{network}} を報告しています。サンドボックスは自身のローカルモックチェーンでのみ動作するため、このノードとは一切通信しません。', hint: 'このポートのノードを停止し、./scripts/start.sh でサンドボックスを起動してから、もう一度確認してください。', retry: 'もう一度確認' },
   glossary: {
     block: {
       term: 'ブロック',

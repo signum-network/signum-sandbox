@@ -12,6 +12,7 @@ export default {
   },
   stale: { message: 'Signum Sandbox {{installed}}이(가) 설치되어 있습니다 — 이 페이지는 아직 {{running}}입니다.', reload: '새로 고침' },
   unreachable: { title: '{{host}}에 노드가 없습니다', description: './scripts/start.sh 로 시작하세요' },
+  foreignNode: { title: '샌드박스 노드가 아닙니다', description: '{{host}}의 노드가 네트워크 {{network}}을(를) 보고합니다. 샌드박스는 자체 로컬 모의 체인에서만 동작하므로 이 노드와는 전혀 통신하지 않습니다.', hint: '이 포트의 노드를 중지하고 ./scripts/start.sh 로 샌드박스를 시작한 뒤 다시 확인하세요.', retry: '다시 확인' },
   glossary: {
     block: {
       term: '블록',

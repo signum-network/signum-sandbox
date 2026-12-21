@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isRefetchTrigger, parseEvent } from './socketEvents'
+import { acceptsEvents, isRefetchTrigger, parseEvent } from './socketEvents'
 
 describe('parseEvent', () => {
   it('reads the event name out of the envelope', () => {
@@ -22,5 +22,19 @@ describe('isRefetchTrigger', () => {
     ['SOMETHING_NEW', false],
   ])('%s -> %s', (event, expected) => {
     expect(isRefetchTrigger(event)).toBe(expected)
+  })
+})
+
+describe('acceptsEvents', () => {
+  it('acts on events only once the node is confirmed as the mock chain', () => {
+    expect(acceptsEvents('trusted')).toBe(true)
+  })
+
+  it('drops events that arrive before the check has answered', () => {
+    expect(acceptsEvents('checking')).toBe(false)
+  })
+
+  it('drops events from a node that turned out to be foreign', () => {
+    expect(acceptsEvents('refused')).toBe(false)
   })
 })

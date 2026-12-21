@@ -40,7 +40,9 @@ function sourceFiles(dir: string): string[] {
 describe('every query key is classified', () => {
   const used = new Set<string>()
   for (const file of sourceFiles('src')) {
-    for (const [, key] of readFileSync(file, 'utf8').matchAll(/queryKey: \['([^']+)'/g)) {
+    // A key held in a constant (`NETWORK_INFO_KEY = ['networkInfo']`) counts too,
+    // or a query would leave this check by having its key named.
+    for (const [, key] of readFileSync(file, 'utf8').matchAll(/(?:queryKey: |_KEY = )\['([^']+)'/g)) {
       used.add(key)
     }
   }
