@@ -1,5 +1,14 @@
 # signum-sandbox
 
+## 0.4.0
+
+### Minor Changes
+
+- a node without an event socket is checked too, instead of being polled unchecked
+- the event socket checks the node is the mock chain each time it connects
+- the sandbox refuses any node that is not its local mock chain
+- mock network gate plan
+
 ## 0.3.1
 
 ### Patch Changes
